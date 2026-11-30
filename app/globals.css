@@ -82,10 +82,10 @@
     line-height: 0.95;
   }
 
-  /* Client request: body copy justified, headings untouched. pt-BR hyphenation keeps mobile lines even. */
-  main p {
+  /* Client request: body copy justified (no hyphenation), headings untouched.
+     Serif paragraphs are display text (quotes, CTA lines) and count as headings. */
+  main p:not(.font-serif) {
     text-align: justify;
-    hyphens: auto;
   }
 
   /* Paragraphs inside a centered block (Links header, course final CTA, 404) stay centered. */
