@@ -237,6 +237,7 @@ export default function HomePage() {
           <div className="mt-[60px]">
             <Carousel
               label="Fotos do consultório"
+              tone="dark"
               gapClassName="gap-[14px]"
               slideClassName="w-[85%] md:w-[calc((100%-28px)/3)]"
             >
@@ -266,13 +267,13 @@ export default function HomePage() {
             </h2>
             <p className="mt-4">A autoridade de uma prática também se constrói na experiência de quem foi acolhido.</p>
           </div>
-          <Carousel label="Depoimentos" gapClassName="gap-5" slideClassName="w-[88%] md:w-[calc((100%-20px)/2)]">
+          <Carousel label="Depoimentos" gapClassName="gap-5" slideClassName="w-[88%] md:w-[calc((100%-40px)/3)]">
             {REVIEWS.map((review) => (
               <figure key={review.author} className="m-0 min-h-[290px] w-full bg-paper-2 p-10">
                 <p className="tracking-[0.2em] text-rose-500" aria-label="5 de 5 estrelas">
                   ★★★★★
                 </p>
-                <blockquote className="my-[26px] font-serif text-[30px] leading-[1.15]">“{review.quote}”</blockquote>
+                <blockquote className="my-[26px] font-serif text-[30px] leading-[1.15] md:text-[26px]">“{review.quote}”</blockquote>
                 <figcaption className="text-[13px] tracking-[0.12em] uppercase">{review.author}</figcaption>
               </figure>
             ))}
@@ -393,7 +394,8 @@ export default function HomePage() {
               {PHONE.display}
             </ContactCard>
             <ContactCard label="E-mail" href={`mailto:${EMAIL}`}>
-              <span className="[overflow-wrap:anywhere] md:[overflow-wrap:normal]">{EMAIL}</span>
+              {EMAIL.split('@')[0]}
+              <wbr />@{EMAIL.split('@')[1]}
             </ContactCard>
             <ContactCard label="Consultório" href={ADDRESS.mapsUrl} external>
               {ADDRESS.street}
