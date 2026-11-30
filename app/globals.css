@@ -82,6 +82,17 @@
     line-height: 0.95;
   }
 
+  /* Client request: body copy justified, headings untouched. pt-BR hyphenation keeps mobile lines even. */
+  main p {
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  /* Paragraphs inside a centered block (Links header, course final CTA, 404) stay centered. */
+  .text-center p {
+    text-align: center;
+  }
+
   :focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 4px;

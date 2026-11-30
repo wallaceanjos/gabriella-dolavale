@@ -205,13 +205,17 @@ export default function CoursePage() {
 
       <header className="sticky top-0 z-20 border-b border-line bg-paper/95 backdrop-blur-md">
         <div className="container-site flex min-h-14 items-center justify-between gap-3 md:min-h-[68px] md:gap-7">
-          <Link
-            href="/"
-            className="flex items-center gap-2 text-[9px] font-medium tracking-[0.1em] whitespace-nowrap uppercase no-underline md:gap-[14px] md:text-xs md:tracking-[0.12em]"
-          >
-            <CourseMark /> Bem-vindo, bebê
-            <span className="sr-only">— voltar ao site da {DOCTOR.name}</span>
-          </Link>
+          <div className="flex items-center gap-7">
+            <Link
+              href="/"
+              className="border-b border-rose-500 pb-1 text-[10px] font-medium tracking-[0.1em] whitespace-nowrap uppercase no-underline md:text-[11px] md:tracking-[0.12em]"
+            >
+              <span aria-hidden="true">←</span> Voltar ao site
+            </Link>
+            <span className="hidden items-center gap-[14px] text-xs font-medium tracking-[0.12em] whitespace-nowrap uppercase md:flex">
+              <CourseMark /> Bem-vindo, bebê
+            </span>
+          </div>
           <a
             className="bg-ink px-3 py-[10px] text-[9px] tracking-[0.08em] whitespace-nowrap text-white uppercase no-underline md:px-4 md:text-[11px]"
             href={COURSE_ENROLL_URL}

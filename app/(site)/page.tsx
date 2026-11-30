@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArticleCard } from '@/components/ArticleCard'
+import { Carousel } from '@/components/Carousel'
 import { JsonLd } from '@/components/JsonLd'
 import { getAllPosts } from '@/lib/posts'
 import { absoluteUrl, SITE_DESCRIPTION, SITE_TITLE, siteUrl } from '@/lib/seo'
-import { ADDRESS, DOCTOR, EMAIL, PHONE, WHATSAPP_BOOKING, YOUTUBE_URL } from '@/lib/site'
+import { ADDRESS, DOCTOR, EMAIL, GOOGLE_REVIEWS_URL, PHONE, WHATSAPP_BOOKING, YOUTUBE_URL } from '@/lib/site'
 import { assetPath } from '@/lib/paths'
 
 export const metadata: Metadata = {
@@ -82,6 +83,14 @@ function ArrowIcon() {
   )
 }
 
+function GoogleIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 fill-current">
+      <path d="M21.35 11.1H12.18v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z" />
+    </svg>
+  )
+}
+
 export default function HomePage() {
   const posts = getAllPosts().slice(0, 3)
 
@@ -114,12 +123,6 @@ export default function HomePage() {
             fetchPriority="high"
             className="shape-leaf h-[500px] w-full object-cover md:h-[650px]"
           />
-          <span className="absolute top-20 left-2 bg-blush px-4 py-3 text-[10px] font-semibold tracking-[0.12em] uppercase md:left-[18px]">
-            Amor em cada detalhe
-          </span>
-          <span className="absolute right-2 bottom-[90px] bg-blush px-4 py-3 text-[10px] font-semibold tracking-[0.12em] uppercase md:right-[18px]">
-            Atendimento individualizado
-          </span>
         </figure>
       </section>
 
@@ -231,18 +234,24 @@ export default function HomePage() {
               </dl>
             </div>
           </div>
-          <div className="mt-[60px] grid gap-[14px] md:grid-cols-[1.4fr_.8fr_.8fr]">
-            {GALLERY.map((photo) => (
-              <img
-                key={photo.src}
-                src={assetPath(photo.src)}
-                alt={photo.alt}
-                width={1080}
-                height={720}
-                loading="lazy"
-                className="shape-corner h-[260px] w-full object-cover md:h-[330px]"
-              />
-            ))}
+          <div className="mt-[60px]">
+            <Carousel
+              label="Fotos do consultório"
+              gapClassName="gap-[14px]"
+              slideClassName="w-[85%] md:w-[calc((100%-28px)/3)]"
+            >
+              {GALLERY.map((photo) => (
+                <img
+                  key={photo.src}
+                  src={assetPath(photo.src)}
+                  alt={photo.alt}
+                  width={1080}
+                  height={720}
+                  loading="lazy"
+                  className="shape-corner h-[260px] w-full object-cover md:h-[330px]"
+                />
+              ))}
+            </Carousel>
           </div>
         </div>
       </section>
@@ -257,19 +266,22 @@ export default function HomePage() {
             </h2>
             <p className="mt-4">A autoridade de uma prática também se constrói na experiência de quem foi acolhido.</p>
           </div>
-          <ul className="grid gap-5 md:grid-cols-2">
+          <Carousel label="Depoimentos" gapClassName="gap-5" slideClassName="w-[88%] md:w-[calc((100%-20px)/2)]">
             {REVIEWS.map((review) => (
-              <li key={review.author} className="min-h-[290px] bg-paper-2 p-10">
-                <figure className="m-0">
-                  <p className="tracking-[0.2em] text-rose-500" aria-label="5 de 5 estrelas">
-                    ★★★★★
-                  </p>
-                  <blockquote className="my-[26px] font-serif text-[30px] leading-[1.15]">“{review.quote}”</blockquote>
-                  <figcaption className="text-[13px] tracking-[0.12em] uppercase">{review.author}</figcaption>
-                </figure>
-              </li>
+              <figure key={review.author} className="m-0 min-h-[290px] w-full bg-paper-2 p-10">
+                <p className="tracking-[0.2em] text-rose-500" aria-label="5 de 5 estrelas">
+                  ★★★★★
+                </p>
+                <blockquote className="my-[26px] font-serif text-[30px] leading-[1.15]">“{review.quote}”</blockquote>
+                <figcaption className="text-[13px] tracking-[0.12em] uppercase">{review.author}</figcaption>
+              </figure>
             ))}
-          </ul>
+          </Carousel>
+          <p className="mt-8">
+            <a className="link-underline inline-flex items-center gap-2" href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener">
+              <GoogleIcon /> Ver mais depoimentos no Google <span aria-hidden="true">↗</span>
+            </a>
+          </p>
         </div>
       </section>
 
@@ -309,7 +321,7 @@ export default function HomePage() {
               width={900}
               height={1350}
               loading="lazy"
-              className="h-[430px] w-full object-cover md:h-[570px]"
+              className="h-[520px] w-full object-cover object-[center_15%] md:h-[570px]"
             />
             <div className="p-[35px] md:p-[60px]">
               <p className="eyebrow">Disponível agora</p>

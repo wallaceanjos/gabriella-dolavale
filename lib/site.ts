@@ -30,6 +30,9 @@ export const ADDRESS = {
 
 export const YOUTUBE_URL = 'https://www.youtube.com/@DraGabriellaDolavale'
 
+/** "Gabriella Dolavale - Pediatra" Google Business Profile, from the Maps link on the Wix site (CID 0xd8362b5bea026bb8). */
+export const GOOGLE_REVIEWS_URL = 'https://maps.google.com/?cid=15579687634702855096'
+
 export const COURSE_ENROLL_URL = 'https://dragabrielladolavale.mindz.com.br/ead/enroll/bem-vindo-bebe/'
 
 /** WhatsApp deep link with a pre-filled message (the message tells the team where the visitor came from). */
