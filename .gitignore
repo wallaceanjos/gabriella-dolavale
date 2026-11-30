@@ -29,3 +29,7 @@ entregas/
 
 # Wix audit (screenshots, inventory, original sources) — internal notes, kept local only
 docs/audit/
+
+# media files (client recordings, exported videos) never go to the public repo
+*.mp4
+*.mov
