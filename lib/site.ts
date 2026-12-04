@@ -6,7 +6,14 @@ export const DOCTOR = {
   specialty: 'Pediatria Integrativa',
   rqe: 'RQE 25313',
   crm: 'CRM 52-92818-6',
+  /** Year she started in pediatrics; the "anos dedicados à pediatria" count is derived from it. */
+  pediatricsSince: 2011,
 } as const
+
+/** Years dedicated to pediatrics in the given year, counted by calendar year (it goes up every January 1st). */
+export function yearsOfPractice(now: Date = new Date()): number {
+  return now.getFullYear() - DOCTOR.pediatricsSince
+}
 
 export const PHONE = {
   display: '+55 21 98324-1121',

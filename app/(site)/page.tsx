@@ -3,9 +3,10 @@ import Link from 'next/link'
 import { ArticleCard } from '@/components/ArticleCard'
 import { Carousel } from '@/components/Carousel'
 import { JsonLd } from '@/components/JsonLd'
+import { YearsOfPractice } from '@/components/YearsOfPractice'
 import { getAllPosts } from '@/lib/posts'
 import { absoluteUrl, SITE_DESCRIPTION, SITE_TITLE, siteUrl } from '@/lib/seo'
-import { ADDRESS, DOCTOR, EMAIL, GOOGLE_REVIEWS_URL, PHONE, WHATSAPP_BOOKING, YOUTUBE_URL } from '@/lib/site'
+import { ADDRESS, DOCTOR, EMAIL, GOOGLE_REVIEWS_URL, PHONE, WHATSAPP_BOOKING, YOUTUBE_URL, yearsOfPractice } from '@/lib/site'
 import { assetPath } from '@/lib/paths'
 
 export const metadata: Metadata = {
@@ -48,6 +49,7 @@ const REVIEWS = [
 ]
 
 const GALLERY = [
+  { src: '/images/consultorio-recepcao.webp', alt: 'Recepção do consultório, com a poltrona de espera e o logotipo na parede' },
   { src: '/images/consultorio-sala.webp', alt: 'Consultório' },
   { src: '/images/consultorio-espaco-infantil.webp', alt: 'Espaço infantil do consultório pediátrico' },
   { src: '/images/consultorio-acolhedor.webp', alt: 'Consultório pediátrico acolhedor' },
@@ -191,7 +193,7 @@ export default function HomePage() {
               “A família precisa sentir que encontrou <span className="accent">um lugar seguro</span> para perguntar.”
             </p>
             <p className="mb-4 max-w-[610px]">
-              Com 14 anos dedicados à pediatria, a Dra. Gabriella alia formação clínica, atualização constante e um olhar
+              Com <YearsOfPractice builtValue={yearsOfPractice()} /> anos dedicados à pediatria, a Dra. Gabriella alia formação clínica, atualização constante e um olhar
               sensível para as particularidades de cada criança.
             </p>
             <p className="max-w-[610px]">
